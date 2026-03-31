@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xmlns:util="http://www.springframework.org/schema/util"
+		xsi:schemaLocation="
+			http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+			http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
+
+<!--  mcp server  -->
+
+	<import resource="../etc/halex/halex-mcp.spm.xml"/>
+
+	<bean id="mcp-json-mapper"                          class="mcp.JacksonMcpMapper"/>
+	<bean id="oauth-security-validator"                 class="mcp.auth.OAuthServerTransportSecurityValidator">
+		<property name="allowedOrigins"                 ref="oauth-allowed-origins"/>
+		<property name="allowedHosts"                   ref="oauth-allowed-hosts"/>
+	</bean>
+
+    <!-- sse http transport provider -->
+	<bean id="mcp-sse-transport-builder"                class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="staticMethod"                   value="io.modelcontextprotocol.server.transport.HttpServletSseServerTransportProvider.builder"/>
+	</bean>
+	<bean id="mcp-sse-transport-builder-json-mapper"    class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject"                   ref="mcp-sse-transport-builder"/>
+		<property name="targetMethod"                   value="jsonMapper"/>
+		<property name="arguments">
+			<list>
+				<ref bean="mcp-json-mapper"/>
+			</list>
+		</property>
+	</bean>
+	<bean id="mcp-sse-transport-builder-base-path"      class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject"                   ref="mcp-sse-transport-builder-json-mapper"/>
+		<property name="targetMethod"                   value="baseUrl"/>
+		<property name="arguments">
+			<list>
+				<value>/mcp</value> <!-- the same as jetty context path -->
+			</list>
+		</property>
+	</bean>
+	<bean id="mcp-sse-transport-builder-sse-endpoint"   class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject"                   ref="mcp-sse-transport-builder-base-path"/>
+		<property name="targetMethod"                   value="sseEndpoint"/>
+		<property name="arguments">
+			<list>
+				<value>/sse</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="mcp-sse-transport-builder-message-endpoint"    class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject"                        ref="mcp-sse-transport-builder-sse-endpoint"/>
+		<property name="targetMethod"                        value="messageEndpoint"/>
+		<property name="arguments">
+			<list>
+				<value>/message</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="mcp-sse-transport-builder-security-validator"    class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject"                          ref="mcp-sse-transport-builder-message-endpoint"/>
+		<property name="targetMethod"                          value="securityValidator"/>
+		<property name="arguments">
+			<list>
+				<ref bean="oauth-security-validator"/>
+			</list>
+		</property>
+	</bean>
+	<bean id="mcp-sse-transport-provider"                      class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject"                          ref="mcp-sse-transport-builder-security-validator"/>
+		<property name="targetMethod"                          value="build"/>
+	</bean>
+
+
+    
+	<!-- streamable http transport provider -->
+	<bean id="mcp-streamable-transport-builder" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="staticMethod" value="io.modelcontextprotocol.server.transport.HttpServletStreamableServerTransportProvider.builder"/>
+	</bean>
+	<bean id="mcp-streamable-transport-builder-json-mapper" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject" ref="mcp-streamable-transport-builder"/>
+		<property name="targetMethod" value="jsonMapper"/>
+		<property name="arguments">
+			<list>
+				<ref bean="mcp-json-mapper"/>
+			</list>
+		</property>
+	</bean>
+	<bean id="mcp-streamable-transport-builder-message-endpoint" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject" ref="mcp-streamable-transport-builder-json-mapper"/>
+		<property name="targetMethod" value="mcpEndpoint"/>
+		<property name="arguments">
+			<list>
+				<value>/stream</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="mcp-streamable-transport-builder-security-validator" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject" ref="mcp-streamable-transport-builder-message-endpoint"/>
+		<property name="targetMethod" value="securityValidator"/>
+		<property name="arguments">
+			<list>
+				<ref bean="oauth-security-validator"/>
+			</list>
+		</property>
+	</bean>
+	<bean id="mcp-streamable-transport-provider" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject" ref="mcp-streamable-transport-builder-security-validator"/>
+		<property name="targetMethod" value="build"/>
+	</bean>
+
+	<!-- stateless http transport provider -->
+	<bean id="mcp-stateless-transport-builder" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+        <property name="staticMethod" value="io.modelcontextprotocol.server.transport.HttpServletStatelessServerTransport.builder"/>
+	</bean>
+	<bean id="mcp-stateless-transport-builder-json-mapper" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject" ref="mcp-stateless-transport-builder"/>
+		<property name="targetMethod" value="jsonMapper"/>
+		<property name="arguments">
+			<list>
+				<ref bean="mcp-json-mapper"/>
+			</list>
+		</property>
+	</bean>
+	<bean id="mcp-stateless-transport-builder-message-endpoint" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject" ref="mcp-stateless-transport-builder-json-mapper"/>
+		<property name="targetMethod" value="messageEndpoint"/>
+		<property name="arguments">
+			<list>
+				<value>/stateless</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="mcp-stateless-transport-builder-security-validator" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject" ref="mcp-stateless-transport-builder-message-endpoint"/>
+		<property name="targetMethod" value="securityValidator"/>
+		<property name="arguments">
+			<list>
+				<ref bean="oauth-security-validator"/>
+			</list>
+		</property>
+	</bean>
+	<bean id="mcp-stateless-transport-provider" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject" ref="mcp-stateless-transport-builder-security-validator"/>
+		<property name="targetMethod" value="build"/>
+	</bean>
+
+    
+
+	<alias name="mcp-sse-transport-provider" alias="mcp-active-transport-provider"/>
+
+	<bean id="mcp-sync-auth-server" class="mcp.McpSyncAuthServer" init-method="start">
+        <!--
+		<alias name="mcp-sse-transport-provider" alias="mcp-active-transport-provider"/>
+		<alias name="mcp-streamable-transport-provider" alias="mcp-active-transport-provider"/>
+		<alias name="mcp-stateless-transport-provider" alias="mcp-active-transport-provider"/>
+        -->
+		<property name="transportProvider" ref="mcp-active-transport-provider"/>
+        <!--
+        <property name="toolsList" ref="haweather-tools-list"/>
+        <property name="toolsList" ref="haweather2-tools-list"/>
+        -->
+        <property name="toolsList" ref="haweather-tools-list"/>
+	</bean>
+
+</beans>

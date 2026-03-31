@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+       xmlns:util="http://www.springframework.org/schema/util"
+       xmlns:task="http://www.springframework.org/schema/task"
+       xsi:schemaLocation="
+         http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+         http://www.springframework.org/schema/util  http://www.springframework.org/schema/util/spring-util.xsd
+         http://www.springframework.org/schema/task  http://www.springframework.org/schema/task/spring-task.xsd">
+
+<!--  start  -->
+	
+	<bean id="display-mode-root-path" class="java.lang.String">
+		<constructor-arg><value>./proc/display-mode/</value></constructor-arg>
+	</bean>
+	
+	<bean id="upload-root" class="java.lang.String">
+		<constructor-arg><value>./proc/upload</value></constructor-arg>
+	</bean>
+	
+	<bean id="user-root" class="java.lang.String">
+		<constructor-arg><value>./proc/userdata</value></constructor-arg>
+	</bean>
+</beans>

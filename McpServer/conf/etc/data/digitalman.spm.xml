@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.0.xsd">
+
+	<!--  start  -->
+	<util:map id="service-map"							map-class="java.util.LinkedHashMap">
+		<entry key="access-token"><util:map				map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/access_token"/>
+			<entry key="method"							value="POST"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+		<entry key="user-info"><util:map				map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/user_info"/>
+			<entry key="method"							value="GET"/>
+		</util:map></entry>
+		<entry key="common-digitalman"><util:map		map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/list_common_dp"/>
+			<entry key="method"							value="GET"/>
+		</util:map></entry>
+		<entry key="digitalman-create"><util:map		map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/create_customised_person"/>
+			<entry key="method"							value="POST"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+		<entry key="digitalman-list"><util:map			map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/list_customised_person"/>
+			<entry key="method"							value="POST"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+		<entry key="digitalman-info"><util:map			map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/customised_person"/>
+			<entry key="method"							value="GET"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+		<entry key="digitalman-delete"><util:map		map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/delete_customised_person"/>
+			<entry key="method"							value="POST"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+		<entry key="audio-create"><util:map				map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/create_customised_audio"/>
+			<entry key="method"							value="POST"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+		<entry key="audio-info"><util:map				map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/customised_audio"/>
+			<entry key="method"							value="GET"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+		<entry key="audio-list"><util:map				map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/list_customised_audio"/>
+			<entry key="method"							value="POST"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+		<entry key="video-create"><util:map				map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/create_video"/>
+			<entry key="method"							value="POST"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+		<entry key="video-list"><util:map				map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/video_list"/>
+			<entry key="method"							value="POST"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+		<entry key="video-info"><util:map				map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/video"/>
+			<entry key="method"							value="GET"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+		<entry key="font-list"><util:map				map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="/open/v1/font_list"/>
+			<entry key="method"							value="GET"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+		<entry key="a"><util:map						map-class="java.util.HashMap">
+			<entry key="apiUrl"							value="a"/>
+			<entry key="method"							value="POST"/>
+			<entry key="contentType"					value="application/json;charset=utf-8"/>
+		</util:map></entry>
+	</util:map>
+</beans>

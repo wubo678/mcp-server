@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.0.xsd">
+
+	<!--  start  -->
+    <bean id="haweather-infos-json" class="java.lang.String">
+		<constructor-arg>
+			<value><![CDATA[
+            {
+            "weather": {
+                "name": "ha-weather",
+                "title": "HA Weather",
+                "description": "Get weather JSON by latitude and longitude",
+                "latDescription": "Latitude (e.g. 35.681236)",
+                "lonDescription": "Longitude (e.g. 139.767125)",
+                "example": "lat=35.681236, lon=139.767125"
+            }
+            }
+			]]></value>
+		</constructor-arg>
+	</bean>
+      
+    <bean id="haweather-spec" class="halexapi.HAWeather">
+		<property name="infosJson" ref="haweather-infos-json"/>
+	</bean>
+      
+	<bean id="haweather-tools-list" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject" ref="haweather-spec"/>
+		<property name="targetMethod" value="createSpecifications"/>
+	</bean>
+    
+    <bean id="haweather2-spec" class="halexapi.HAWeather2">
+		<property name="infosJson" ref="haweather-infos-json"/>
+	</bean>
+
+	<bean id="haweather2-tools-list" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject" ref="haweather2-spec"/>
+		<property name="targetMethod" value="createSpecifications"/>
+	</bean>
+      
+</beans>

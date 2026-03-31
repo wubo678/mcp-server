@@ -1,0 +1,26 @@
+{
+    "java.configuration.runtimes":  [
+                                        {
+                                            "name":  "JavaSE-25",
+                                            "path":  "D:/soft/java/jdk-25.0.2",
+                                            "default":  true
+                                        }
+                                    ],
+    "java.autobuild.enabled": true,
+    "java.import.maven.autoBuild": true,
+    "java.import.eclipse.enabled":  true,
+    "java.project.outputPath":  "bin",
+    "java.debug.settings.console":  "integratedTerminal",
+    "java.jdt.ls.java.home":  "D:/soft/java/jdk-25.0.2",
+    "terminal.integrated.env.windows":  {
+                                            "JAVA_HOME":  "D:\\soft\\java\\jdk-25.0.2",
+                                            "PATH":  "D:\\soft\\java\\jdk-25.0.2\\bin;${env:PATH}"
+                                        },
+    "files.exclude":  {
+                          "**/.classpath":  false,
+                          "**/.project":  false
+                      },
+    "java.jdt.ls.vmargs": "-XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx8G -Xms100m -Xlog:disable",
+    "java.debug.settings.onBuildFailureProceed": true,
+    "java.compile.nullAnalysis.mode": "automatic"
+}

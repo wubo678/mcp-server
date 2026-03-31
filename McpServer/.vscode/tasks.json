@@ -1,0 +1,15 @@
+﻿{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Java: Clean Java Language Server Workspace",
+      "type": "shell",
+      "command": "echo Use Command Palette: Java: Clean Java Language Server Workspace"
+    },
+    {
+      "label": "Run SseMcpServer (Debug config)",
+      "type": "shell",
+      "command": "echo Press F5 and choose: Run SseMcpServer"
+    }
+  ]
+}

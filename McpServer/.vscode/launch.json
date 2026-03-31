@@ -1,0 +1,65 @@
+{
+  "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "OAuth + MCP(Streamable)",
+      "configurations": [
+        "LocalOAuthAuthorizationServerLaunch",
+        "StreamableHttpMcpServerLaunch"
+      ]
+    }
+  ],
+  "configurations": [
+
+    {
+        "type": "java",
+        "name": "LocalOAuthAuthorizationServerLaunch",
+        "request": "launch",
+        "mainClass": "mcp.auth.LocalOAuthAuthorizationServer",
+        "cwd": "${workspaceFolder}",
+        "projectName": "AiApi",
+        "console": "integratedTerminal"
+    },
+    {
+        "type": "java",
+        "name": "StreamableHttpMcpServerLaunch",
+        "request": "launch",
+        "mainClass": "mcp.StreamableHttpMcpServer",
+        "cwd": "${workspaceFolder}",
+        "projectName": "AiApi",
+        "console": "integratedTerminal"
+    },
+    {
+        "type": "java",
+        "name": "SseMcpServerLaunch",
+        "request": "launch",
+        "mainClass": "mcp.SseMcpServer",
+        "cwd": "${workspaceFolder}",
+        "projectName": "AiApi",
+        "console": "integratedTerminal"
+    },
+    {
+        "type": "java",
+        "name": "McpLaunch",
+        "request": "launch",
+        "mainClass": "webview.server.Launch",
+        "projectName": "McpServer",
+        "cwd": "${workspaceFolder}",
+        "classPaths": [
+            "$Runtime",
+            "${workspaceFolder}/lib/**/*.jar",
+            "${workspaceFolder}/lib/spring-framework/spring-security-crypto-7.1.0-M2.jar"
+        ],
+        "console": "integratedTerminal"
+    },
+    {
+        "type": "java",
+        "name": "Oauth2Token",
+        "request": "launch",
+        "mainClass": "oauth2.OAuth2TokenServer",
+        "projectName": "McpServer",
+        "cwd": "${workspaceFolder}",
+        "console": "integratedTerminal"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.0.xsd">
+	
+	
+	<!-- Job details -->
+	<util:list id="launch-job-details">
+	</util:list>
+	
+	<!-- Scheduler -->
+	<bean id="launch-scheduler" class="webview.job.core.SmartScheduler">
+		<property name="schedulerListener">
+			<bean class="webview.job.core.SmartDumpListener">
+				<property name="dumpPath" value="dump" />
+			</bean>
+		</property>
+		<property name="jobDetailsByList" ref="launch-job-details" />
+	</bean>
+	
+</beans>

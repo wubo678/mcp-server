@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+		xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+							http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
+
+<!--  start  -->
+	
+	<bean id="http-server" class="webview.http.JettyServer" init-method="start"><!-- change -->
+		<constructor-arg name="pool"><bean class="org.eclipse.jetty.util.thread.QueuedThreadPool">
+			<property name="minThreads"					value="6"/>
+			<property name="maxThreads"					value="8"/>
+		</bean></constructor-arg>
+		
+		<property name="RequestLog">
+			<bean class="org.eclipse.jetty.server.CustomRequestLog">
+			</bean>
+		</property>
+		
+		<property name="connectors">
+			<list>
+				<bean id="connector" class="org.eclipse.jetty.server.ServerConnector">
+					<constructor-arg ref="http-server"></constructor-arg>
+					<property name="port"				value="7170"/><!-- change -->
+					<property name="idleTimeout"		value="30000"/><!-- change -->
+				</bean>
+			</list>
+		</property>
+		
+		<property name="handler">
+			<bean class="org.eclipse.jetty.server.handler.HandlerCollection">
+				<property name="handlers" ref="http-handlers" />
+			</bean>
+		</property>
+	</bean>
+	
+	<util:list id="http-handlers">
+        <bean class="org.eclipse.jetty.servlet.ServletContextHandler">
+            <constructor-arg>
+                <util:constant static-field="org.eclipse.jetty.servlet.ServletContextHandler.NO_SESSIONS"/>
+            </constructor-arg>
+            <property name="contextPath"                value="/mcp"/>
+            <property name="servletHandler"             ref="mcp-servlet-handler"/>
+        </bean>
+        <bean class="org.eclipse.jetty.servlet.ServletContextHandler">
+            <constructor-arg>
+                <util:constant static-field="org.eclipse.jetty.servlet.ServletContextHandler.NO_SESSIONS"/>
+            </constructor-arg>
+            <property name="contextPath"                value="/oauth"/>
+            <property name="servletHandler"             ref="oauth-servlet-handler"/>
+        </bean>
+		<bean class="org.eclipse.jetty.servlet.ServletContextHandler">
+			<constructor-arg>
+				<util:constant static-field="org.eclipse.jetty.servlet.ServletContextHandler.SESSIONS"/>
+			</constructor-arg>
+			<property name="resourceBase"				value="webapp/base"/>
+			<property name="contextPath"				value="/"/>
+			<property name="servletHandler"				ref="http-servlet-handler"/>
+			<property name="sessionHandler"><bean class="org.eclipse.jetty.server.session.SessionHandler">
+				<property name="maxInactiveInterval"	value="3600"/>
+			</bean></property>
+		</bean>
+	</util:list>
+
+	<bean id="http-servlet-handler"                     class="webview.http.handler.ServletHandlerEx"><!-- change -->
+		<property name="pathWithServlets">
+			<util:map id="http-path-map"><!-- change -->
+                <entry key="/.well-known/*"             value-ref="oauth-well-known-servlet"/>
+                <entry key="/"><bean class="org.eclipse.jetty.servlet.DefaultServlet"/></entry>
+			</util:map>
+		</property>
+	</bean>
+
+    <bean id="mcp-servlet-handler"                      class="webview.http.handler.ServletHandlerEx">
+        <property name="pathWithServlets">
+            <util:map id="mcp-path-map">
+                <entry key="/*"                         value-ref="mcp-servlet"/>
+            </util:map>
+        </property>
+    </bean>
+
+    <bean id="oauth-servlet-handler"                    class="webview.http.handler.ServletHandlerEx">
+        <property name="pathWithServlets">
+            <util:map id="oauth-path-map">
+                <entry key="/token"                     value-ref="oauth-router-servlet"/>
+                <entry key="/register"                  value-ref="oauth-router-servlet"/>
+                <entry key="/jwks"                      value-ref="oauth-router-servlet"/>
+                <entry key="/revoke"                    value-ref="oauth-router-servlet"/>
+                <entry key="/client"                    value-ref="oauth-router-servlet"/>
+                <entry key="/client/update"             value-ref="oauth-router-servlet"/>
+                <entry key="/client/rotate-secret"      value-ref="oauth-router-servlet"/>
+                <entry key="/client/revoke"             value-ref="oauth-router-servlet"/>
+                <entry key="/admin/rotate-secret"       value-ref="oauth-router-servlet"/>
+                <entry key="/*"                         value-ref="auth-param-dispatcher-servlet"/>
+            </util:map>
+        </property>
+    </bean>
+	
+</beans>

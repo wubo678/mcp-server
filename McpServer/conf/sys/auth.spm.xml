@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd">
+
+<!--  start  -->
+
+    <import resource="../etc/data/oauth-service.spm.xml"/>
+
+    <bean id="auth"                                     class="mcp.support.Auth">
+        <property name="clientRepository"               ref="oauth-registered-client-repository"/>
+        <property name="authorizationService"           ref="oauth-authorization-service"/>
+        <property name="jwtAccessTokenService"          ref="oauth-jwt-access-token-service"/>
+        <property name="passwordEncoder"                ref="auth-password-encoder"/>
+    </bean>
+    
+	<bean id="auth-password-encoder"                    class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>
+	
+</beans>

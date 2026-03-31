@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xmlns:util="http://www.springframework.org/schema/util"
+		xsi:schemaLocation="
+			http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+			http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
+
+    
+    <!-- param dispatcher -->
+    <bean id="auth-param-dispatcher-servlet"		   class="mcp.web.AuthParamDispatcher">
+	</bean>
+
+    <util:map id="oauth-router-map"                    map-class="java.util.LinkedHashMap">
+        <entry key="/token"><util:map map-class="java.util.LinkedHashMap">
+            <entry key="sid"                           value="oauth-token"/>
+            <entry key="method"                        value="POST"/>
+        </util:map></entry>
+        <entry key="/register"><util:map map-class="java.util.LinkedHashMap">
+            <entry key="sid"                           value="oauth-client-register"/>
+            <entry key="method"                        value="POST"/>
+        </util:map></entry>
+        <entry key="/jwks"><util:map map-class="java.util.LinkedHashMap">
+            <entry key="sid"                           value="oauth-jwks"/>
+            <entry key="method"                        value="GET"/>
+        </util:map></entry>
+        <entry key="/revoke"><util:map map-class="java.util.LinkedHashMap">
+            <entry key="sid"                           value="oauth-token-revoke"/>
+            <entry key="method"                        value="POST"/>
+        </util:map></entry>
+        <entry key="/client"><util:map map-class="java.util.LinkedHashMap">
+            <entry key="sid"                           value="oauth-client-get"/>
+            <entry key="method"                        value="GET"/>
+        </util:map></entry>
+        <entry key="/client/update"><util:map map-class="java.util.LinkedHashMap">
+            <entry key="sid"                           value="oauth-client-update"/>
+            <entry key="method"                        value="POST"/>
+        </util:map></entry>
+        <entry key="/client/rotate-secret"><util:map map-class="java.util.LinkedHashMap">
+            <entry key="sid"                           value="oauth-client-rotate-secret"/>
+            <entry key="method"                        value="POST"/>
+        </util:map></entry>
+        <entry key="/client/revoke"><util:map map-class="java.util.LinkedHashMap">
+            <entry key="sid"                           value="oauth-client-revoke"/>
+            <entry key="method"                        value="POST"/>
+        </util:map></entry>
+        <entry key="/admin/rotate-secret"><util:map map-class="java.util.LinkedHashMap">
+            <entry key="sid"                           value="oauth-admin-rotate-secret"/>
+            <entry key="method"                        value="POST"/>
+        </util:map></entry>
+    </util:map>
+
+    <!-- standard oauth endpoint adapter -->
+    <bean id="oauth-router-servlet"                    class="mcp.web.OAuthRouterServlet">
+        <property name="routeMap"                      ref="oauth-router-map"/>
+	</bean>
+
+    <!-- oauth well-known metadata servlet -->
+    <bean id="oauth-well-known-servlet"                class="mcp.web.OAuthWellKnownServlet">
+	</bean>
+
+    <!-- mcp servlet -->
+	<alias name="mcp-active-transport-provider"        alias="mcp-servlet"/>
+  
+</beans>

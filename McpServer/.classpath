@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-25"/>
+	<classpathentry kind="src" path="src.webview"/>
+	<classpathentry kind="src" path="src.service"/>
+	<classpathentry kind="src" path="src.mcp"/>
+	<classpathentry kind="src" path="src"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/slf4j/slf4j-api-1.7.26.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/log4j/log4j-1.2.16.jar"/>
+
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/apache-commons/commons-beanutils-1.8.3.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/apache-commons/commons-collections-3.2.1.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/apache-commons/commons-io-2.4.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/apache-commons/commons-lang.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/apache-commons/commons-logging-1.1.1.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/apache-commons/commons-math3-3.1.1.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/apache-commons/commons-codec-1.18.0.jar"/>
+
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/mcp-core-0.18.1.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/jackson-core-3.0.3.jar"/>
+    <classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/jackson-core-2.20.1.jar"/>
+    <classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/mcp-json-jackson3-0.18.1.jar"/>
+    <classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/jackson-databind-3.0.3.jar"/>
+    <classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/jackson-databind-2.20.1.jar"/>
+    <!--
+    <classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/mcp-json-jackson2-0.18.1.jar"/>
+    -->
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/jackson-annotations-3.0-rc5.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/reactor-core-3.7.0.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/json-schema-validator-2.0.0.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/mcp-spring-webflux-0.18.1.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/mcp-spring-webmvc-0.18.1.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/micrometer-observation-1.14.2.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/micrometer-commons-1.14.2.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mcp-java-sdk/reactive-streams-1.0.4.jar"/>
+    
+    <!--
+    -->
+    <classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-webmvc-7.0.5.jar"/>
+    <classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-webflux-7.0.5.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-web-7.0.5.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-aop-7.0.5.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-beans-7.0.5.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-context-7.0.5.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-core-7.0.5.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-expression-7.0.5.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-jdbc-7.0.5.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-tx-7.0.5.jar"/>
+    <classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-security-web-7.0.4.jar"/>
+    <classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-security-config-7.0.4.jar"/>
+    <classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-security-oauth2-core-7.0.4.jar"/>
+    <classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-security-oauth2-jose-7.0.4.jar"/>
+    <classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-security-oauth2-resource-server-7.0.4.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-security-crypto-7.0.4.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-security-core-7.0.4.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/spring-framework/spring-security-oauth2-authorization-server-7.0.4.jar"/>
+    
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/jakarta/jakarta.servlet-api-6.2.0-M1.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/jakarta/jakarta.servlet.jsp.jstl-api-3.1.0-M1.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/jetty/jetty-http-11.0.26.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/jetty/jetty-io-11.0.26.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/jetty/jetty-jakarta-servlet-api-5.0.2.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/jetty/jetty-security-11.0.26.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/jetty/jetty-server-11.0.26.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/jetty/jetty-servlet-11.0.26.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/jetty/jetty-util-11.0.26.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/jetty/jetty-webapp-11.0.26.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/jetty/jetty-xml-11.0.26.jar"/>
+
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/json/json-project.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/json/json-smart-2.6.0.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/webview5/webview5.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/quartz/quartz-all-2.1.7.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/mina/mina-core-2.0.7.jar"/>
+    
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/oauth/mvc-auth-commons-1.11.1.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/oauth/jwks-rsa-0.23.0.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/oauth/oauth2-oidc-sdk-11.33.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/nimbus/nimbus-jose-jwt-10.8.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/postgresql/postgresql-9.2-1002.jdbc4.jar"/>
+	<classpathentry kind="lib" path="d:/dp/git.maven/mcp-server/McpServer/lib/aspectjweaver/aspectjweaver.jar"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>

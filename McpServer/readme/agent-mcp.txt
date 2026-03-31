@@ -1,0 +1,75 @@
+1. Current MCP auth line
+
+Agent / MCP Client
+  |
+  | 1. GET /.well-known/oauth-protected-resource/mcp
+  | 2. GET /.well-known/oauth-authorization-server/oauth
+  | 3. POST /oauth/token
+  |    Authorization: Basic base64(client_id:client_secret)
+  |
+  v
+OAuth Server
+  |
+  | 4. Issue JWT access token
+  |    and refresh token
+  |
+  v
+Agent / MCP Client
+  |
+  | 5. Call MCP server
+  |    Authorization: Bearer <access_token>
+  |
+  v
+MCP Server
+  |
+  | 6. Validate JWT signature and claims
+  |    - iss
+  |    - aud
+  |    - exp
+  |    - client_id
+  |    - client_db_id
+  |    - scope
+  |
+  v
+MCP tools / resources
+
+
+2. Current server shape
+
+OAuth context:
+  /oauth/token
+  /oauth/register
+  /oauth/jwks
+  /oauth/revoke
+  /oauth/client
+  /oauth/client/update
+  /oauth/client/rotate-secret
+  /oauth/client/revoke
+  /oauth/admin/rotate-secret
+
+Legacy OAuth compatibility:
+  POST /oauth/
+  body = { sid: "...", param: {...} }
+
+Well-known:
+  /.well-known/oauth-protected-resource
+  /.well-known/oauth-protected-resource/mcp
+  /.well-known/oauth-authorization-server
+  /.well-known/oauth-authorization-server/oauth
+
+Current MCP transport:
+  GET  /mcp/sse
+  POST /mcp/message
+
+
+3. Important runtime notes
+
+- Access token = JWT
+- Refresh token = opaque token, only hash stored in DB
+- Refresh token requests still require client authentication
+- After refresh:
+  old refresh_token becomes invalid
+  old access_token remains valid until natural expiry
+- Client secret rotation keeps an overlap window
+- JWT JWKS is served by /oauth/jwks
+- Current standard OAuth paths are adapted internally to the old sid-based services

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+            http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--
+        Spring Authorization Server style beans for the /oauth context.
+    -->
+
+    <bean id="oauth-registered-client-repository"       class="mcp.service.oauth.ClientRepository">
+        <property name="clientQuery"                    ref="oauth-client-db-query"/>
+        <property name="clientSecretQuery"              ref="oauth-client-secret-db-query"/>
+    </bean>
+
+    <bean id="oauth-authorization-service"              class="mcp.service.oauth.OAuthAuthorizationService">
+        <property name="clientRepository"               ref="oauth-registered-client-repository"/>
+        <property name="jwtAccessTokenService"          ref="oauth-jwt-access-token-service"/>
+        <property name="tokenQuery"                     ref="oauth-token-db-query"/>
+        <property name="tokenMerge"                     ref="oauth-token-db-merge"/>
+        <property name="clientQuery"                    ref="oauth-client-db-query"/>
+        <property name="clientMerge"                    ref="oauth-client-db-merge"/>
+        <property name="createdByDefault"               value="oauth-system"/>
+    </bean>
+
+    <bean id="oauth-authorization-consent-service"      class="org.springframework.security.oauth2.server.authorization.InMemoryOAuth2AuthorizationConsentService"/>
+
+    <bean id="oauth-jwt-key-service"                    class="mcp.service.oauth.JwtKeyService">
+        <property name="keyQuery"                       ref="oauth-jwt-key-db-query"/>
+        <property name="keyMerge"                       ref="oauth-jwt-key-db-merge"/>
+        <property name="signingKeyIdPrefix"            value="oauth-rsa"/>
+        <property name="signingKeyLifetime"            value="60 * 60 * 24 * 90"/>
+        <property name="keySize"                        value="2048"/>
+        <property name="createdByDefault"               value="oauth-system"/>
+    </bean>
+
+    <bean id="oauth-jwt-access-token-service"           class="mcp.service.oauth.JwtAccessTokenService">
+        <property name="jwtKeyService"                  ref="oauth-jwt-key-service"/>
+        <property name="issuer"                         value="http://localhost:7170/oauth"/>
+        <property name="audience"                       value="http://localhost:7170/mcp"/>
+        <property name="allowedClockSkewSeconds"        value="60"/>
+    </bean>
+
+    <bean id="oauth-base-service"                       abstract="true">
+        <property name="clientQuery"                    ref="oauth-client-db-query"/>
+        <property name="clientSecretQuery"              ref="oauth-client-secret-db-query"/>
+        <property name="tokenQuery"                     ref="oauth-token-db-query"/>
+        <property name="clientMerge"                    ref="oauth-client-db-merge"/>
+        <property name="clientSecretMerge"              ref="oauth-client-secret-db-merge"/>
+        <property name="tokenMerge"                     ref="oauth-token-db-merge"/>
+        <property name="clientRepository"               ref="oauth-registered-client-repository"/>
+        <property name="authorizationService"           ref="oauth-authorization-service"/>
+        <property name="authorizationConsentService"    ref="oauth-authorization-consent-service"/>
+        <property name="jwtAccessTokenService"          ref="oauth-jwt-access-token-service"/>
+        <property name="accessTokenValidity"            value="60 * 60 * 24"/>
+        <property name="refreshTokenValidity"           value="60 * 60 * 24 * 30"/>
+        <property name="clientSecretValidity"           value="60 * 60 * 24 * 90"/>
+        <property name="rotatedSecretOverlap"           value="60 * 60 * 24"/>
+        <property name="clientIdPrefix"                 value="mcp_"/>
+        <property name="clientSecretPrefix"             value="mcs_"/>
+        <property name="accessTokenPrefix"              value="at_"/>
+        <property name="refreshTokenPrefix"             value="rt_"/>
+        <property name="createdByDefault"               value="oauth-system"/>
+    </bean>
+
+    <bean id="oauth-client-register"                    class="mcp.service.OAuthClientRegister"     parent="oauth-base-service"/>
+    <bean id="oauth-client-get"                         class="mcp.service.OAuthClientGet"          parent="oauth-base-service"/>
+    <bean id="oauth-client-update"                      class="mcp.service.OAuthClientUpdate"       parent="oauth-base-service"/>
+    <bean id="oauth-client-rotate-secret"               class="mcp.service.OAuthClientRotateSecret" parent="oauth-base-service"/>
+    <bean id="oauth-admin-rotate-secret"                class="mcp.service.OAuthAdminRotateSecret"  parent="oauth-base-service">
+        <property name="passwordEncoder"                ref="auth-password-encoder"/>
+    </bean>
+    <bean id="oauth-client-revoke"                      class="mcp.service.OAuthClientRevoke"       parent="oauth-base-service"/>
+    <bean id="oauth-token"                              class="mcp.service.OAuthTokenIssue"         parent="oauth-base-service"/>
+    <bean id="oauth-token-revoke"                       class="mcp.service.OAuthTokenRevoke"        parent="oauth-base-service"/>
+    <bean id="oauth-jwks"                               class="mcp.service.OAuthJwks">
+        <property name="jwtAccessTokenService"          ref="oauth-jwt-access-token-service"/>
+    </bean>
+
+    <bean id="oauth-jwt-key-db-query"                   class="webview.server.db.DBQuery">
+        <property name="query"                          ref="oauth-jwt-key-select-sql"/>
+        <property name="dbBeanName"                     value="dbAccess"/>
+    </bean>
+    <bean id="oauth-jwt-key-select-sql"                 class="java.lang.String">
+        <constructor-arg><value><![CDATA[
+    select
+        key_db_id as key_db_id,
+        jwt_key_id as jwt_key_id,
+        d_version as d_version,
+        created as created,
+        expires_at as expires_at,
+        created_by as created_by,
+        updated as updated,
+        updated_by as updated_by,
+        description as description,
+        jwt_key_json as jwt_key_json,
+        status as status
+    from M_MCP_KEYS
+    where 1 = 1
+        -@ and jwt_key_id = :jwt_key_id @-
+        -@ and key_db_id = :key_db_id @-
+        -@ and status = :status @-
+    order by key_db_id desc
+        ]]></value></constructor-arg>
+    </bean>
+
+    <bean id="oauth-jwt-key-db-merge"                   class="webview.server.db.DBMerge">
+        <property name="table"                          value="m_mcp_keys"/>
+        <property name="query"                          ref="oauth-jwt-key-select-sql"/>
+        <property name="dbBeanName"                     value="dbAccess"/>
+    </bean>
+
+    <bean id="oauth-client-db-query"                    class="webview.server.db.DBQuery">
+        <property name="query"                          ref="oauth-client-select-sql"/>
+        <property name="dbBeanName"                     value="dbAccess"/>
+    </bean>
+    <bean id="oauth-client-select-sql"                  class="java.lang.String">
+        <constructor-arg><value><![CDATA[
+    select
+        client_db_id as client_db_id,
+        d_version as d_version,
+        created as created,
+        created_by as created_by,
+        updated as updated,
+        updated_by as updated_by,
+        description as description,
+        client_id as client_id,
+        client_name as client_name,
+        grant_type as grant_type,
+        scope as scope,
+        status as status,
+        access_token_validity as access_token_validity,
+        refresh_token_validity as refresh_token_validity,
+        redirect_uri as redirect_uri,
+        last_used_time as last_used_time
+    from M_MCP_CLIENTS
+    where 1 = 1
+        -@ and client_db_id = :client_db_id @-
+        -@ and client_id = :client_id @-
+        -@ and status = :status @-
+    order by client_db_id
+        ]]></value></constructor-arg>
+    </bean>
+
+    <bean id="oauth-client-db-merge"                    class="webview.server.db.DBMerge">
+        <property name="table"                          value="m_mcp_clients"/>
+        <property name="query"                          ref="oauth-client-select-sql"/>
+        <property name="dbBeanName"                     value="dbAccess"/>
+    </bean>
+
+    <bean id="oauth-client-secret-db-query"             class="webview.server.db.DBQuery">
+        <property name="query"                          ref="oauth-client-secret-select-sql"/>
+        <property name="dbBeanName"                     value="dbAccess"/>
+    </bean>
+    <bean id="oauth-client-secret-select-sql"           class="java.lang.String">
+        <constructor-arg><value><![CDATA[
+    select
+        secrets_db_id as secrets_db_id,
+        d_version as d_version,
+        created as created,
+        created_by as created_by,
+        updated as updated,
+        updated_by as updated_by,
+        description as description,
+        client_secret_hash as client_secret_hash,
+        expires_at as expires_at,
+        status as status,
+        secret_version as secret_version,
+        algorithm as algorithm,
+        client_db_id as client_db_id
+    from M_MCP_SECRETS
+    where 1 = 1
+        -@ and secrets_db_id = :secrets_db_id @-
+        -@ and client_db_id = :client_db_id @-
+        -@ and status = :status @-
+        -@ and status <> :status_not @-
+    order by secret_version desc, secrets_db_id desc
+        ]]></value></constructor-arg>
+    </bean>
+
+    <bean id="oauth-client-secret-db-merge"             class="webview.server.db.DBMerge">
+        <property name="table"                          value="m_mcp_secrets"/>
+        <property name="query"                          ref="oauth-client-secret-select-sql"/>
+        <property name="dbBeanName"                     value="dbAccess"/>
+    </bean>
+
+    <bean id="oauth-token-db-query"                     class="webview.server.db.DBQuery">
+        <property name="query"                          ref="oauth-token-select-sql"/>
+        <property name="dbBeanName"                     value="dbAccess"/>
+    </bean>
+    <bean id="oauth-token-select-sql"                   class="java.lang.String">
+        <constructor-arg><value><![CDATA[
+    select
+        token_db_id as token_db_id,
+        d_version as d_version,
+        created as created,
+        created_by as created_by,
+        updated as updated,
+        updated_by as updated_by,
+        description as description,
+        token_group_id as token_group_id,
+        parent_token_db_id as parent_token_db_id,
+        access_token_hash as access_token_hash,
+        refresh_token_hash as refresh_token_hash,
+        scope as scope,
+        access_expires_at as access_expires_at,
+        refresh_expires_at as refresh_expires_at,
+        last_used_time as last_used_time,
+        access_status as access_status,
+        refresh_status as refresh_status,
+        client_db_id as client_db_id,
+        key_db_id as key_db_id
+    from M_MCP_TOKENS
+    where 1 = 1
+        -@ and token_db_id = :token_db_id @-
+        -@ and token_group_id = :token_group_id @-
+        -@ and client_db_id = :client_db_id @-
+        -@ and access_token_hash = :access_token_hash @-
+        -@ and refresh_token_hash = :refresh_token_hash @-
+        -@ and key_db_id = :key_db_id @-
+        -@ and access_status = :access_status @-
+    order by token_db_id desc
+        ]]></value></constructor-arg>
+    </bean>
+
+    <bean id="oauth-token-db-merge"                     class="webview.server.db.DBMerge">
+        <property name="table"                          value="m_mcp_tokens"/>
+        <property name="query"                          ref="oauth-token-select-sql"/>
+        <property name="dbBeanName"                     value="dbAccess"/>
+    </bean>
+
+</beans>

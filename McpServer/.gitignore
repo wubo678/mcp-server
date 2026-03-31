@@ -1,0 +1,6 @@
+tmp-codex-compile/
+tmp-codex-sdk/
+tmp-codex-webflux/
+proc/
+log/
+dump/

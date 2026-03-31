@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.0.xsd">
+
+<!--  start  -->
+
+	<util:map id="msg" map-class="java.util.HashMap">
+		<entry key="ERR-001" value="Invalid username or password !"/>
+		<entry key="ERR-002" value="Invalid SessionID !"/>
+		<entry key="ERR-003" value="Please login !"/>
+		<entry key="ERR-004" value="Duplicate data error !"/>
+		<entry key="ERR-005" value="Has no target data !"/>
+		<entry key="ERR-006" value="Data required error !"/>
+		<entry key="ERR-007" value="Data save successfully, but has some error after process. contact system adminstator."/>
+		<entry key="ERR-008" value="Listed data has gone for save system memory, Click the refresh button relnew showing data."/>
+		<entry key="ERR-009" value="Can't continue because of no base infomation or data."/>
+		<entry key="ERR-010" value="Has no permission."/>
+		<entry key="ERR-011" value="Lack param to get data."/>
+		<entry key="ERR-012" value="Traget record not exsist."/>
+		<entry key="ERR-013" value="this record edited by another user already."/>
+		<entry key="ERR-014" value="Parameter is null."/>
+        
+		<entry key="ERR-034" value="Missing OAuth credential."/>
+		<entry key="ERR-035" value="Invalid client_id or client_secret."/>
+		<entry key="ERR-036" value="Invalid or expired access token."/>
+		<entry key="ERR-037" value="Unsupported grant_type."/>
+		<entry key="ERR-038" value="Invalid or expired refresh token."/>
+		<entry key="ERR-039" value="Client secret expired or revoked."/>
+        
+		<entry key="ERR-040" value="OAuth client is revoked."/>
+		<entry key="ERR-041" value="Requested scope is not allowed."/>
+		<entry key="ERR-042" value="Registration code is invalid."/>
+		
+		<entry key="ERR-050" value="Scheduler cron setting is illegal."/>
+		
+		<entry key="ERR-100" value="Illegal login."/>
+		<entry key="ERR-101" value="No page can be chosed."/>
+		<entry key="ERR-102" value="No query can be performed to database."/>
+		<entry key="ERR-103" value="Root user can not change alert information in here.Please change config file."/>
+		<entry key="ERR-104" value="User didn't add observed systems."/>
+		<entry key="ERR-105" value="LoginID is not available!"/>
+		
+		<entry key="ERR-200" value="System error."/>
+		<entry key="ERR-201" value=""/>
+		<entry key="ERR-202" value=""/>
+		<entry key="ERR-203" value="User don't have user-updated premission !"/>
+		<entry key="ERR-204" value="User don't have user-updated premission ! Logined other user in webpage !"/>
+		<entry key="ERR-205" value="Can not delete root user !"/>
+		
+		<entry key="ERR-300" value=" !"/>
+		<entry key="ERR-301" value="Alert data is not existed ! Please refresh your alert info."/>
+		<entry key="ERR-302" value="Mail address is null !"/>
+		<entry key="ERR-303" value="Alert template is null !"/>
+		<entry key="ERR-304" value="Alert subject is null !"/>
+		<entry key="ERR-305" value="Mail link failure !"/>
+		
+		<entry key="ERR-400" value="Property fileInfoDir is not existed !"/>
+		<entry key="ERR-401" value="Property fileInfoDir is not a directory in CompareInfo.class!"/>
+		<entry key="ERR-402" value="System Name dir is not a directory !"/>
+		<entry key="ERR-403" value="No file information from bash !"/>
+	</util:map>
+
+	
+</beans>
